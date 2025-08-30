@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f4f4f9;
+            color: #333;
+        }
+        header {
+            background: #222;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        nav a {
+            color: #fff;
+            margin-left: 1rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            color: white;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+        }
+        .cta-btn {
+            margin-top: 2rem;
+            display: inline-block;
+            background: #ff6b6b;
+            padding: 0.8rem 1.5rem;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .cta-btn:hover {
+            background: #ff4757;
+        }
+
+        /* New sections */
+        .section { max-width:1100px; margin:3rem auto; padding:1rem 2rem; }
+        .features { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+        .feature-card { background:#fff; padding:1rem; border-radius:10px; width:260px; box-shadow:0 6px 18px rgba(20,20,50,0.06); text-align:center; }
+        .feature-card i { font-size:28px; color:#4e54c8; margin-bottom:8px; }
+
+        .projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-top:1rem; }
+        .project { background:#fff; padding:1rem; border-radius:10px; box-shadow:0 6px 18px rgba(20,20,50,0.06); }
+        .project h4 { margin:0 0 .5rem 0; }
+        .project .meta { color:#777; font-size:.9rem; margin-bottom:.8rem; }
+
+        .skills { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem; }
+        .skill { flex:1 1 220px; background:#fff; padding:1rem; border-radius:10px; }
+        .progress { height:10px; background:#eee; border-radius:999px; overflow:hidden; margin-top:.6rem; }
+        .progress > span { display:block; height:100%; background:linear-gradient(90deg,#4e54c8,#8f94fb); }
+
+        .testimonials { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1rem; }
+        .test { background:#fff; padding:1rem; border-radius:10px; flex:1 1 300px; box-shadow:0 6px 18px rgba(20,20,50,0.04); }
+
+        footer {
+            background: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 3rem;
+        }
+
+        @media(max-width:700px){ .features, .skills, .testimonials { flex-direction:column; } }
+    </style>
+</head>
+<body>
+    {% extends "base.html" %}
+    {% block title %}Home - My Portfolio{% endblock %}
+    {% block content %}
+    <section class="hero" style="text-align:center; padding:5rem 2rem; background:linear-gradient(135deg, #4e54c8, #8f94fb); color:white;">
+        <h2>Hello, I'm <span style="color:#ffeb3b;">Peter</span></h2>
+        <p>Aspiring Web Developer | Passionate about building modern web apps</p>
+        <a href="{% url 'projects' %}" class="cta-btn" style="margin-top:2rem; display:inline-block; background:#ff6b6b; padding:0.8rem 1.5rem; color:#fff; text-decoration:none; border-radius:30px; font-weight:600;">View My Work</a>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+        <h3 style="margin:0 0 .8rem 0; text-align:center;">What I Do</h3>
+        <div class="features" role="list">
+            <div class="feature-card" role="listitem">
+                <i class="fas fa-code"></i>
+                <h4>Web Development</h4>
+                <p class="small">Modern, responsive front-end and scalable back-end solutions.</p>
+            </div>
+            <div class="feature-card" role="listitem">
+                <i class="fas fa-mobile-screen-button"></i>
+                <h4>UI / UX</h4>
+                <p class="small">Clean interfaces focused on usability and performance.</p>
+            </div>
+            <div class="feature-card" role="listitem">
+                <i class="fas fa-server"></i>
+                <h4>APIs & Tools</h4>
+                <p class="small">REST / GraphQL APIs and integrations with popular services.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="section" aria-labelledby="projectsHeading">
+        <h3 id="projectsHeading" style="margin:0 0 .6rem 0;">Recent Projects</h3>
+        <div class="projects">
+            <article class="project">
+                <h4>Portfolio Website</h4>
+                <div class="meta">React • Netlify • CSS</div>
+                <p>Personal portfolio with project gallery, contact form and blog.</p>
+                <div style="margin-top:.8rem"><a href="#" class="cta-btn" style="background:#4e54c8;">View Project</a></div>
+            </article>
+
+            <article class="project">
+                <h4>Task Manager App</h4>
+                <div class="meta">Django • PostgreSQL</div>
+                <p>A simple task manager with authentication, CRUD and filters.</p>
+                <div style="margin-top:.8rem"><a href="#" class="cta-btn" style="background:#4e54c8;">View Project</a></div>
+            </article>
+
+            <article class="project">
+                <h4>E‑commerce Mock</h4>
+                <div class="meta">Next.js • Stripe</div>
+                <p>Store mock with product pages, cart and checkout flow.</p>
+                <div style="margin-top:.8rem"><a href="#" class="cta-btn" style="background:#4e54c8;">View Project</a></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" aria-labelledby="skillsHeading">
+        <h3 id="skillsHeading" style="margin:0 0 .6rem 0;">Skills</h3>
+        <div class="skills">
+            <div class="skill">
+                <strong>JavaScript</strong>
+                <div class="progress" aria-hidden="true"><span style="width:85%"></span></div>
+                <div class="small" style="margin-top:.5rem;color:#666">Comfortable building SPAs and tooling</div>
+            </div>
+            <div class="skill">
+                <strong>Python / Django</strong>
+                <div class="progress" aria-hidden="true"><span style="width:80%"></span></div>
+                <div class="small" style="margin-top:.5rem;color:#666">API design, authentication, ORM</div>
+            </div>
+            <div class="skill">
+                <strong>Design</strong>
+                <div class="progress" aria-hidden="true"><span style="width:70%"></span></div>
+                <div class="small" style="margin-top:.5rem;color:#666">Prototyping and visual polish</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" aria-labelledby="testiHeading">
+        <h3 id="testiHeading" style="margin:0 0 .6rem 0;">Testimonials</h3>
+        <div class="testimonials">
+            <blockquote class="test">
+                <p>"Peter delivered an excellent product on time. Communication was great and the UI is beautiful."</p>
+                <footer class="small" style="margin-top:.6rem;color:#666">— Alex, Startup Founder</footer>
+            </blockquote>
+
+            <blockquote class="test">
+                <p>"Fast turnaround and thoughtful suggestions — highly recommended."</p>
+                <footer class="small" style="margin-top:.6rem;color:#666">— Jamie, Product Manager</footer>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section" style="text-align:center">
+        <h3 style="margin:0 0 .6rem 0;">Let's build something</h3>
+        <p class="small">Available for freelance projects and collaboration.</p>
+        <a href="{% url 'contact' %}" class="cta-btn" style="background:#2ecc71;">Hire Me</a>
+    </section>
+    {% endblock %}
+
+    <footer>
+        &copy; <script>document.write(new Date().getFullYear());</script> My Portfolio. Built

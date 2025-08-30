@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; margin:0; background:#f4f4f9; color:#333; }
+        header, footer { background:#222; color:#fff; padding:1rem 2rem; }
+        nav a { color:#fff; margin-left:1rem; text-decoration:none; }
+        .about { padding:3rem 2rem; text-align:center; }
+        .about img { border-radius:50%; width:150px; margin-bottom:1rem; }
+        .about p { max-width:600px; margin:auto; line-height:1.6; }
+        .wrap{max-width:1100px;margin:2rem auto;padding:0 1rem}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.25rem}
+        .card{background:#fff;padding:1rem;border-radius:10px;box-shadow:0 6px 18px rgba(20,20,50,0.04)}
+        .skill{margin-bottom:.75rem}
+        .progress{height:10px;background:#f0f0f5;border-radius:999px;overflow:hidden}
+        .progress > span{display:block;height:100%;background:linear-gradient(90deg,#4e54c8,#8f94fb)}
+        .timeline{list-style:none;padding:0;margin:0}
+        .timeline li{padding:.75rem 0;border-bottom:1px solid #eee}
+        .cta-btn{background:#ff6b6b;color:#fff;padding:.6rem 1rem;border-radius:30px;text-decoration:none;display:inline-block}
+        @media(max-width:700px){ .about{padding:2rem} }
+    </style>
+</head>
+<body>
+    {% extends "base.html" %}
+    {% block title %}About - My Portfolio{% endblock %}
+    {% block content %}
+    <div class="wrap">
+        <section class="about" aria-labelledby="aboutHeading">
+            <img src="https://via.placeholder.com/150" alt="profile photo">
+            <h2 id="aboutHeading" style="margin:0.5rem 0 0.5rem 0">Hi — I'm Peter</h2>
+            <p style="margin-top:.6rem">
+                I'm a web developer focused on Django back-ends and modern front-end experiences.
+                I enjoy building products that are fast, accessible and easy to maintain.
+            </p>
+        </section>
+
+        <section class="card" style="margin-top:1rem">
+            <h3 style="margin-top:0">What I work on</h3>
+            <p style="margin:0">From full-stack apps to APIs and integrations: I design and implement features end-to-end,
+               with tests and CI to keep things reliable.</p>
+        </section>
+
+        <div class="grid" role="region" aria-label="skills and experience">
+            <div class="card" aria-labelledby="skillsHeading">
+                <h3 id="skillsHeading" style="margin-top:0">Skills</h3>
+                <div class="skill"><strong>Python / Django</strong>
+                    <div class="progress" aria-hidden="true"><span style="width:82%"></span></div>
+                </div>
+                <div class="skill"><strong>JavaScript / Front-end</strong>
+                    <div class="progress" aria-hidden="true"><span style="width:76%"></span></div>
+                </div>
+                <div class="skill"><strong>Databases & DevOps</strong>
+                    <div class="progress" aria-hidden="true"><span style="width:70%"></span></div>
+                </div>
+            </div>
+
+            <div class="card" aria-labelledby="expHeading">
+                <h3 id="expHeading" style="margin-top:0">Experience</h3>
+                <ul class="timeline" aria-live="polite">
+                    <li>
+                        <strong>Full‑stack Developer — Acme Co.</strong>
+                        <div class="small">2022 — Present</div>
+                        <div class="small" style="margin-top:.4rem">Worked on internal tools, APIs, and deployment automation.</div>
+                    </li>
+                    <li>
+                        <strong>Backend Engineer — Startup X</strong>
+                        <div class="small">2020 — 2022</div>
+                        <div class="small" style="margin-top:.4rem">Built scalable Django services and improved system reliability.</div>
+                    </li>
+                    <li>
+                        <strong>Freelance — Various</strong>
+                        <div class="small">2018 — 2020</div>
+                        <div class="small" style="margin-top:.4rem">Client projects: e‑commerce, blogs, and prototypes.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card" aria-labelledby="valuesHeading">
+                <h3 id="valuesHeading" style="margin-top:0">Core values</h3>
+                <ul style="padding-left:1rem;margin:0">
+                    <li><strong>Quality:</strong> Tests and thoughtful UX.</li>
+                    <li><strong>Clarity:</strong> Simple, maintainable code.</li>
+                    <li><strong>Collaboration:</strong> Open communication and empathy.</li>
+                </ul>
+
+                <div style="margin-top:1rem">
+                    <strong>Contact</strong>
+                    <p class="small" style="margin:.4rem 0 0 0">Email: <a href="mailto:you@example.com">you@example.com</a></p>
+                    <p class="small" style="margin:.2rem 0 0 0">Location: City, Country</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="card" style="margin-top:1rem">
+            <h3 style="margin-top:0">Recent Projects</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+                <article style="padding:.75rem;border-radius:8px;background:#fafafa">
+                    <strong>Portfolio Website</strong>
+                    <div class="small">React • Netlify</div>
+                    <p style="margin:.5rem 0 0 0">Personal site with projects, blog and contact form.</p>
+                </article>
+                <article style="padding:.75rem;border-radius:8px;background:#fafafa">
+                    <strong>Task Manager</strong>
+                    <div class="small">Django • PostgreSQL</div>
+                    <p style="margin:.5rem 0 0 0">Task app with auth, CRUD and filters.</p>
+                </article>
+                <article style="padding:.75rem;border-radius:8px;background:#fafafa">
+                    <strong>E‑commerce Mock</strong>
+                    <div class="small">Next.js • Stripe</div>
+                    <p style="margin:.5rem 0 0 0">Product pages, cart and checkout flow prototype.</p>
+                </article>
+            </div>
+            <div style="text-align:center;margin-top:.8rem">
+                <a class="cta-btn" href="{% url 'projects' %}">View all projects</a>
+            </div>
+        </section>
+
+        <section class="card" style="margin-top:1rem; text-align:center">
+            <h3 style="margin-top:0">Let's collaborate</h3>
+            <p class="small" style="margin:.4rem 0">I'm available for freelance work and collaborations — open to interesting problems.</p>
+            <a class="cta-btn" href="{% url 'contact' %}" style="background:#4e54c8;margin-top:.6rem"><i class="fas fa-envelope" style="margin-right:8px"></i> Get in touch</a>
+        </section>
+    </div>
+    {% endblock %}
+
+    <footer style="text-align:center;background:#222;color:#fff;padding:1rem;margin-top:2rem;">
+        &copy; <script>document.write(new Date().getFullYear());</script> My Portfolio

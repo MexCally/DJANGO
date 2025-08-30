@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; margin:0; background:#f4f4f9; color:#333; }
+        header, footer { background:#222; color:#fff; padding:1rem 2rem; }
+        nav a { color:#fff; margin-left:1rem; text-decoration:none; }
+        .projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; padding:3rem; }
+        .card { background:#fff; padding:1.5rem; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+        .card h3 { margin-top:0; }
+    </style>
+</head>
+<body>
+    {% extends "base.html" %}
+    {% block title %}Projects - My Portfolio{% endblock %}
+    {% block content %}
+    <section style="padding:2rem;">
+        <h2 style="text-align:center; margin-bottom:2rem;">My Projects</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem;">
+            <div style="background:white; padding:1rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                <h3>Student Management App</h3>
+                <p>A Django project for adding, editing, and listing students.</p>
+            </div>
+            <div style="background:white; padding:1rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                <h3>Portfolio Website</h3>
+                <p>My personal portfolio built with Django templates and CSS.</p>
+            </div>
+
+            <!-- Added project cards -->
+            <div style="background:white; padding:1rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                <h3>E‑commerce Mock</h3>
+                <p>Next.js front-end with a Stripe-powered checkout demo and cart flow.</p>
+            </div>
+
+            <div style="background:white; padding:1rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                <h3>Task Manager</h3>
+                <p>Django app with authentication, task CRUD, tags and filtering.</p>
+            </div>
+
+            <div style="background:white; padding:1rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                <h3>REST API Library</h3>
+                <p>A lightweight Python package providing reusable API utilities and pagination helpers.</p>
+            </div>
+
+            <div style="background:white; padding:1rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                <h3>Django Blog</h3>
+                <p>Blog platform with markdown posts, tags, and an admin-friendly editor.</p>
+            </div>
+
+            <div style="background:white; padding:1rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+                <h3>Realtime Chat App</h3>
+                <p>WebSocket-based chat prototype using Django Channels for realtime messaging.</p>
+            </div>
+            <!-- End added project cards -->
+
+        </div>
+    </section>
+    {% endblock %}
+
+    <footer>&copy;

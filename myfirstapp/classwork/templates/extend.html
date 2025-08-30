@@ -1,0 +1,98 @@
+{% comment %} // ...existing code... {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mexically Shoe Wears{% endblock %}</title>
+
+    <!-- Font / Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+    <style>
+        :root{
+            --brand:#e67e22;
+            --dark:#222;
+            --muted:#666;
+            --bg:#f6f7fb;
+            --container:1100px;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:var(--dark);background:var(--bg);-webkit-font-smoothing:antialiased}
+        header{background:#fff;border-bottom:1px solid #eee;padding:14px 18px}
+        .site-header{max-width:var(--container);margin:0 auto;display:flex;align-items:center;gap:18px}
+        .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--dark);text-decoration:none}
+        .brand i{color:var(--brand);font-size:26px}
+        nav{background:transparent}
+        .nav-inner{max-width:var(--container);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;gap:16px}
+        .nav-links{display:flex;gap:12px;align-items:center}
+        .nav-links a{color:var(--dark);text-decoration:none;padding:8px 10px;border-radius:6px;font-weight:600}
+        .nav-links a:hover{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,0.04)}
+        .nav-links a .fa{color:var(--brand);margin-right:6px}
+        .main{max-width:var(--container);margin:22px auto;padding:0 18px}
+        footer{margin-top:36px}
+
+        /* small button style for action links in header */
+        .cta-btn{background:var(--brand);color:#fff;padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:600}
+        .muted{color:var(--muted)}
+
+        /* Responsive: collapse nav */
+        .menu-toggle{display:none;background:transparent;border:0;font-size:20px;color:var(--dark);cursor:pointer}
+        @media(max-width:800px){
+            .nav-links{position:fixed;right:12px;top:62px;display:flex;flex-direction:column;background:#fff;padding:12px;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.08);gap:8px;min-width:180px;transform:scale(0.95);opacity:0;pointer-events:none;transition:all .18s ease}
+            .nav-links.open{transform:scale(1);opacity:1;pointer-events:auto}
+            .menu-toggle{display:inline-flex}
+            .nav-inner{padding:8px 12px}
+        }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="site-header">
+            <a class="brand" href="{% url 'home' %}"><i class="fas fa-shoe-prints" aria-hidden="true"></i> Mexically Shoes</a>
+
+            <nav aria-label="Primary navigation" style="margin-left:auto">
+                <div class="nav-inner">
+                    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-links" title="Toggle menu" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+                    <div id="primary-links" class="nav-links" role="menubar">
+                        <a role="menuitem" href="{% url 'home' %}">Home</a>
+                        <a role="menuitem" href="{% url 'about' %}">About</a>
+                        <a role="menuitem" href="{% url 'section' %}">Section</a>
+                        <a role="menuitem" href="{% url 'profile' %}">Profile</a>
+                        <a role="menuitem" href="{% url 'contact' %}">Contact</a>
+                        <a role="menuitem" href="{% url 'footer' %}">Footer</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}
+    <script>
+        (function(){
+            const btn = document.getElementById('menuToggle');
+            const links = document.getElementById('primary-links');
+            btn && btn.addEventListener('click', function(){
+                const open = links.classList.toggle('open');
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            // close on outside click (mobile)
+            document.addEventListener('click', function(e){
+                if (!links.contains(e.target) && !btn.contains(e.target)){
+                    links.classList.remove('open');
+                    btn && btn.setAttribute('aria-expanded','false');
+                }
+            });
+        })();
+    </script>
+    {% endblock %}
+</body>
+</html>

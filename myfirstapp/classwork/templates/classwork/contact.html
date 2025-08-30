@@ -1,0 +1,96 @@
+{% extends "extend.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contact — ShoeVerse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <style>
+        body{font-family:Arial,Helvetica,sans-serif;background:#f6f7fb;margin:0;color:#222}
+        .container{max-width:900px;margin:36px auto;background:#fff;padding:24px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+        h1{display:flex;align-items:center;gap:12px;margin:0 0 8px 0}
+        .lead{color:#555;margin:0 0 18px 0}
+        .layout{display:flex;gap:20px;flex-wrap:wrap}
+        .contact-form{flex:1 1 420px;min-width:260px}
+        .contact-form label{display:block;font-weight:600;margin:10px 0 6px}
+        .contact-form input,.contact-form textarea{width:100%;padding:10px;border:1px solid #e6e6e6;border-radius:6px;background:#fbfbfb}
+        .contact-form textarea{min-height:120px;resize:vertical}
+        .btn{display:inline-flex;align-items:center;gap:8px;background:#e67e22;color:#fff;padding:10px 14px;border-radius:6px;border:0;cursor:pointer;margin-top:12px;text-decoration:none}
+        aside.info{flex:0 0 240px;background:#fafafa;padding:14px;border-radius:6px;border:1px solid #eee;height:fit-content}
+        .info-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #eee}
+        .info-item:last-child{border-bottom:none}
+        .info-item i{font-size:20px;color:#3498db;width:26px}
+        .small{color:#666;font-size:14px;margin-top:6px}
+        @media(max-width:700px){.layout{flex-direction:column}.contact-form{order:1}}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-envelope-open-text" style="color:#e67e22;font-size:28px"></i> Contact ShoeVerse</h1>
+        <p class="lead">Questions about orders, returns, or product info? Send us a message and we'll respond within 24 hours.</p>
+
+        <div class="layout">
+            <form method="post" action="{% url 'contact' %}" class="contact-form">
+                {% csrf_token %}
+                <label for="id_name">Name</label>
+                <input id="id_name" name="name" type="text" placeholder="Your full name" required>
+
+                <label for="id_email">Email</label>
+                <input id="id_email" name="email" type="email" placeholder="you@example.com" required>
+
+                <label for="id_subject">Subject</label>
+                <input id="id_subject" name="subject" type="text" placeholder="Order / Product / Other" required>
+
+                <label for="id_message">Message</label>
+                <textarea id="id_message" name="message" placeholder="Write your message..." required></textarea>
+
+                <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+
+            <aside class="info" aria-labelledby="contact-info">
+                <h3 id="contact-info" style="margin:0 0 10px 0"><i class="fas fa-info-circle" style="color:#2ecc71"></i> Contact Info</h3>
+
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Head Office</strong>
+                        <div class="small">123 Market St, Cityville, Country</div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Phone</strong>
+                        <div class="small">+1 (555) 123-4567</div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <div class="small">support@shoeverse.example</div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Hours</strong>
+                        <div class="small">Mon–Fri: 9am — 6pm</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:12px;text-align:center">
+                    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=123+Market+St" target="_blank" rel="noopener noreferrer"><i class="fas fa-map"></i> View on Map</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

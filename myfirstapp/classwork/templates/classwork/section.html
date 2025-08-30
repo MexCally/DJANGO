@@ -1,0 +1,65 @@
+
+{% extends "extend.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Sections — ShoeVerse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <style>
+        body{font-family:Arial,Helvetica,sans-serif;background:#f6f7fb;margin:0;color:#222}
+        .wrap{max-width:1100px;margin:36px auto;padding:20px}
+        .hero{display:flex;align-items:center;gap:16px;background:#fff;padding:18px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+        .hero i{font-size:40px;color:#e67e22}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+        .panel{background:#fff;padding:16px;border-radius:8px;border:1px solid #eee}
+        .panel h3{margin:8px 0 6px}
+        .panel p{color:#555;margin:0}
+        .cta{margin-top:18px;text-align:center}
+        .btn{display:inline-flex;align-items:center;gap:8px;background:#e67e22;color:#fff;padding:10px 14px;border-radius:6px;text-decoration:none}
+        .small{color:#666;font-size:14px}
+        @media(max-width:700px){.hero{flex-direction:column;align-items:flex-start}}
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="hero" role="banner">
+            <i class="fas fa-th-large" aria-hidden="true"></i>
+            <div>
+                <h2 style="margin:0">Explore Sections</h2>
+                <p class="small">Browse curated sections to find the perfect shoes for every occasion.</p>
+            </div>
+        </div>
+
+        <div class="grid" role="region" aria-label="Sections list">
+            <div class="panel">
+                <h3><i class="fas fa-running" style="color:#3498db;margin-right:8px"></i> Performance</h3>
+                <p>Lightweight, breathable shoes engineered for running and high activity.</p>
+            </div>
+
+            <div class="panel">
+                <h3><i class="fas fa-briefcase" style="color:#8e44ad;margin-right:8px"></i> Work & Formal</h3>
+                <p>Classic styles with comfort features suitable for office and events.</p>
+            </div>
+
+            <div class="panel">
+                <h3><i class="fas fa-heart" style="color:#e74c3c;margin-right:8px"></i> Sustainable Picks</h3>
+                <p>Eco-friendly materials and reduced-waste manufacturing.</p>
+            </div>
+
+            <div class="panel">
+                <h3><i class="fas fa-fire" style="color:#f39c12;margin-right:8px"></i> Best Sellers</h3>
+                <p>Customer favorites — tried, tested and loved by our community.</p>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a class="btn" href="#"><i class="fas fa-shopping-bag"></i> Shop Sections</a>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}
