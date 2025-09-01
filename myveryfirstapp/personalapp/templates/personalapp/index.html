@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Highland College of Technology{% endblock %}
+
+{% block content %}
+  <style>
+    /* General reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    header {
+      background: #0a3d62;
+      color: white;
+      padding: 20px 50px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: url("https://picsum.photos/1600/600?college") no-repeat center center/cover;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .about, .programs, .contact {
+      padding: 60px 50px;
+      text-align: center;
+    }
+
+    .about h2, .programs h2, .contact h2 {
+      margin-bottom: 20px;
+      color: #0a3d62;
+    }
+
+    .programs .cards {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #f4f4f4;
+      padding: 20px;
+      border-radius: 10px;
+      width: 250px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #0a3d62;
+    }
+
+    footer {
+      background: #0a3d62;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Empowering the Future Through Technology & Innovation</h2>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>Highland College of Technology is dedicated to nurturing the next generation of innovators, engineers, and leaders. 
+       Our mission is to provide top-quality education that bridges technology and real-world solutions.</p>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs" class="programs">
+    <h2>Our Programs</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Computer Science</h3>
+        <p>Learn programming, AI, and data science to prepare for the digital age.</p>
+      </div>
+      <div class="card">
+        <h3>Engineering</h3>
+        <p>Hands-on experience with cutting-edge technology in various fields.</p>
+      </div>
+      <div class="card">
+        <h3>Business & Tech</h3>
+        <p>Combine business knowledge with technology for innovative solutions.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+{% endblock %}
